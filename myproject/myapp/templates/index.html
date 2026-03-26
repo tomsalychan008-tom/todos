@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Library Manager</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"></head>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Book Library Manager</h1>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="title" placeholder="Book Title" required>
+<input type="text" name="author" placeholder="Author Name" required>
+<input type="text" name="category" placeholder="Category" required>
+
+<button type="submit">Add Book</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Title</th>
+<th>Author</th>
+<th>Category</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for book in books %}
+
+<tr>
+
+<td>{{book.title}}</td>
+<td>{{book.author}}</td>
+<td>{{book.category}}</td>
+
+<td>
+{% if book.is_read %}
+Read
+{% else %}
+Unread
+{% endif %}
+</td>
+
+<td>
+
+<a href="/read/{{book.id}}/">Toggle</a>
+<a href="/delete/{{book.id}}/">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
